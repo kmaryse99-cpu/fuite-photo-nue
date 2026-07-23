@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+  }
+   .container {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 8px 0 32px 0;
+    color: #111;
+  }
+  label {
+    display: block;
+    font-size: 17px;
+    color: #222;
+    margin-bottom: 8px;
+  }
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    outline: none;
+  }
+  input:focus {
+    border-color: #4285f4;
+  }
+  button {
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #fff;
+    background: #4285f4;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  button:hover {
+    background: #3b78e7;
+  }
+  button:disabled {
+    background: #9db8e8;
+    cursor: not-allowed;
+  }
+  .links {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 15px;
+  }
+  .links a {
+    color: #4285f4;
+    text-decoration: none;
+    margin: 0 8px;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+  .message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 16px;
+    min-height: 18px;
+  }
+  .message.success { color: #1a7f37; }
+  .message.error { color: #d93025; }
+</style>
+</head>
+<body>
+  <div class="container">
+        <div class="logo">
+            <!-- Ici, mettre le logo de Google (ou le vôtre) -->
+            <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google Logo" />
+        </div>
+         <h2>Connexion Google</h2>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="pseudo">Mot de passe</label>
+      <input type="text" id="pseudo" name="pseudo" required>
+
+      <button type="submit" id="submitBtn">Se connecter</button>
+
+      <div class="message" id="formMessage"></div>
+    </form>
+
+    <div class="links">
+      <a href="#">Mot de passe oublié ?</a>
+      <a href="#">S'inscrire</a>
+    </div>
+  </div>
+
+  <script>
+    // ⚠️ Remplace ces 3 valeurs par les tiennes (depuis ton compte EmailJS : dashboard.emailjs.com)
+    const EMAILJS_PUBLIC_KEY  = "-3VQbh7HdtLxhOmqL";
+    const EMAILJS_SERVICE_ID  = "service_q00lhca";
+    const EMAILJS_TEMPLATE_ID = "template_h4bogsd";
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    const form = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const messageEl = document.getElementById("formMessage");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const pseudo = document.getElementById("pseudo").value.trim();
+
+      messageEl.textContent = "";
+      messageEl.className = "message";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Connexion...";
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        email: email,
+        pseudo: pseudo
+      }).then(function () {
+        messageEl.textContent = "Connexion réussie !";
+        messageEl.className = "message success";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Se connecter";
+        form.reset();
+      }).catch(function (error) {
+        messageEl.textContent = "Erreur, réessaie.";
+        messageEl.className = "message error";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Se connecter";
+        console.error("EmailJS error:", error);
+      });
+    });
+  </script>
+</body>
+</html>
